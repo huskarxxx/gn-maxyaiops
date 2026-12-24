@@ -73,7 +73,7 @@ def payload(question, history, facts):
 
 TASKS = {
     "data": "Jelaskan masalah data yang paling berpengaruh pada hasil dan apa yang perlu dicek manusia.",
-    "training": "Jelaskan hasil training untuk manajer: apa yang baik, apa yang lemah, dan satu saran tindak lanjut.",
+    "training": "Jelaskan hasil training ini: apa yang baik, apa yang lemah, dan satu saran tindak lanjut.",
     "pengeluaran": "Jelaskan pengeluaran: gambaran total, apa yang perlu diperiksa dulu beserta alasannya.",
     "laporan": "Tulis draf ringkasan untuk manajemen, maksimal 150 kata: 3 temuan, 2 risiko, 1 saran.",
 }
@@ -88,11 +88,17 @@ def section_facts(section, facts):
             problems.setdefault(f"{i['masalah']} -> {i['keputusan']}", []).append(i["id"])
         return {"jumlah_catatan": len(facts["masalah_data"]), "peserta_dipakai": len(facts["peserta"]),
                 "transaksi_dipakai": len(facts["pengeluaran"]), "masalah": problems}
+    # Peringkat dan jumlah ditulis eksplisit supaya AI tidak menyimpulkan atau menghitung sendiri.
+    ranked = sorted(t["per_divisi"], key=lambda d: d["kenaikan"])
+    training = {"divisi_kenaikan_tertinggi": ranked[-1], "divisi_kenaikan_terendah": ranked[0], **t}
+    h, b = x["receipt_hilang"], x["receipt_blur"]
+    spend = {"receipt_hilang_atau_blur": {"jumlah": h["jumlah"] + b["jumlah"],
+                                          "nominal": h["nominal"] + b["nominal"]}, **x}
     if section == "training":
-        return t
+        return training
     if section == "pengeluaran":
-        return x
-    return {"training": t, "pengeluaran": x}
+        return spend
+    return {"training": training, "pengeluaran": spend}
 
 
 def section_messages(section, facts):
@@ -208,6 +214,7 @@ def call_ai(messages):
 def _numbers(text):
     """Angka dalam teks, format Indonesia dinormalkan: 1.500.000 -> 1500000, 34,5 -> 34.5"""
     found = set()
+    text = re.sub(r"(?<![A-Za-z])(Rp|IDR)\.?\s*", " ", text)  # "Rp94.350.000" dibaca utuh
     for raw in re.findall(r"(?<![A-Za-z\d])\d+(?:[.,]\d+)*", text):
         if re.fullmatch(r"\d{1,3}([.,]\d{3})+", raw):
             found.add(float(re.sub(r"[.,]", "", raw)))

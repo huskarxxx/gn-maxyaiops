@@ -87,3 +87,7 @@ def test_section_explanations_send_no_pii_and_fall_back(monkeypatch):
         result = ask.explain(section, facts)
         assert result["source"] == "Tanpa AI"
         assert not any(has_pii(m["content"]) for m in result["sent"])
+
+
+def test_rupiah_in_answer_is_not_flagged():
+    assert ask.guard("Total Rp94.350.000 (IDR 7.500.000)", {"a": 94350000, "b": 7500000})[1] == []
