@@ -66,3 +66,14 @@ def test_key_dari_dashboard(tmp_path, monkeypatch):
     assert (tmp_path / "keys.json").stat().st_mode & 0o077 == 0
     ask.save_key("GROQ_API_KEY", "")
     assert ask.get_key("GROQ_API_KEY") is None
+
+
+def test_rate_limit_waits_then_retries(monkeypatch):
+    class Reply:
+        def __init__(self, status):
+            self.status_code, self.headers = status, {"retry-after": "2"}
+
+    replies, waits = [Reply(429), Reply(200)], []
+    monkeypatch.setattr(ask.requests, "post", lambda *a, **k: replies.pop(0))
+    monkeypatch.setattr(ask.time, "sleep", waits.append)
+    assert ask._post("u", "k", {}).status_code == 200 and waits == [3.0]

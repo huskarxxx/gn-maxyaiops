@@ -86,4 +86,4 @@ Asumsi 500 pertanyaan, sekitar 5.000 token masuk dan 600 token keluar per pertan
 | VPS kecil (2 vCPU, 2 GB), harga langganan saya (Sumopod) | Rp60.000 |
 | Total | sekitar Rp77.000 |
 
-Paket gratis punya batas pemakaian; cek di dashboard penyedia sebelum demo.
+Paket gratis Groq membatasi 8.000 token per menit (dicek 24 Des 2026), padahal satu pertanyaan memakai sekitar 5.000. Jadi praktis satu pertanyaan per menit: aplikasi menunggu lalu mencoba ulang sekali, dan kalau masih ditolak memakai cadangan Gemini atau aturan lokal.
