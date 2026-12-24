@@ -85,6 +85,28 @@ except Exception as exc:  # file salah format: tampilkan pesan, jangan crash
     st.stop()
 
 train, spend = facts["analisis_training"], facts["analisis_pengeluaran"]
+
+
+def ai_explain(section, label):
+    """Tombol penjelasan AI per halaman. Hasil disimpan selama datanya sama."""
+    key = f"ai_{section}_{hash(str(ask.section_facts(section, facts)))}"
+    if st.button(label, key=f"btn_{section}"):
+        with st.spinner("AI sedang menulis (bisa sampai 1 menit kalau antre)..."):
+            try:
+                st.session_state[key] = ask.explain(section, facts)
+            except ValueError as exc:
+                st.error(str(exc))
+    result = st.session_state.get(key)
+    if result:
+        with st.container(border=True):
+            st.markdown(result["text"].replace("$", "\\$"))
+            st.caption(f"Sumber: {result['source']}. Cek angkanya sebelum dipakai.")
+            for warning in result["warnings"]:
+                st.warning(warning)
+        with st.expander("Bukti: persis inilah yang dikirim ke AI"):
+            st.json(result["sent"], expanded=False)
+
+
 tab_data, tab_train, tab_spend, tab_chat, tab_report = st.tabs(
     ["1. Data", "2. Training", "3. Pengeluaran", "4. Tanya", "5. Laporan"])
 
@@ -93,6 +115,7 @@ with tab_data:
     a.metric("Peserta dipakai", len(participants))
     b.metric("Transaksi dipakai", len(expenses))
     c.metric("Catatan masalah", len(issues))
+    ai_explain("data", "Jelaskan masalah data dengan AI")
     st.subheader("Masalah data dan keputusannya")
     table(issues)
     st.subheader("Peserta setelah dibersihkan (email dan HP disensor)")
@@ -106,6 +129,7 @@ with tab_train:
     a.metric("Skor rata-rata", o["post"], f"+{o['kenaikan']} dari {o['pre']}")
     b.metric("Tingkat hadir", f"{o['persen_hadir']}%")
     c.metric("Peserta dengan skor lengkap", o["n"])
+    ai_explain("training", "Jelaskan hasil training dengan AI")
     divisions = pd.DataFrame(train["per_divisi"])
     st.subheader("Kenaikan skor per divisi (poin)")
     st.bar_chart(divisions.rename(columns=LABELS).set_index("Divisi")[["Kenaikan", "Kenaikan tanpa absen"]],
@@ -124,6 +148,7 @@ with tab_spend:
     a.metric("Total", rp(spend["total"]))
     b.metric(f"Receipt hilang ({h['jumlah']})", rp(h["nominal"]))
     c.metric(f"Receipt blur ({bl['jumlah']})", rp(bl["nominal"]))
+    ai_explain("pengeluaran", "Jelaskan pengeluaran dengan AI")
     left, right = st.columns(2)
     left.subheader("Per project")
     left.bar_chart(pd.Series(spend["per_project"], name="Rp"))
@@ -174,3 +199,5 @@ with tab_report:
     st.download_button("Unduh PDF", build_pdf(participants, expenses, issues),
                        "laporan-eksekutif.pdf", "application/pdf",
                        type="primary")
+    st.caption("PDF berisi angka dan teks tetap dari kode. Draf AI di bawah hanya tampil di layar.")
+    ai_explain("laporan", "Buat draf ringkasan dengan AI")

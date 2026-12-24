@@ -77,3 +77,13 @@ def test_rate_limit_waits_then_retries(monkeypatch):
     monkeypatch.setattr(ask.requests, "post", lambda *a, **k: replies.pop(0))
     monkeypatch.setattr(ask.time, "sleep", waits.append)
     assert ask._post("u", "k", {}).status_code == 200 and waits == [3.0]
+
+
+def test_section_explanations_send_no_pii_and_fall_back(monkeypatch):
+    root = Path(__file__).parent.parent / "data"
+    facts = ask.build_facts(*load_all(root / "participants_feedback.csv", root / "expenses.csv"))
+    monkeypatch.setattr(ask, "providers", lambda: [])
+    for section in ask.TASKS:
+        result = ask.explain(section, facts)
+        assert result["source"] == "Tanpa AI"
+        assert not any(has_pii(m["content"]) for m in result["sent"])
