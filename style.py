@@ -17,6 +17,7 @@ CSS = """
 [data-testid="stMetric"] {background:#F1F4F8; border-radius:12px; padding:14px 18px}
 [data-testid="stMetricValue"] {font-variant-numeric:tabular-nums; letter-spacing:-.02em}
 .stTabs [data-baseweb="tab"] {padding:8px 4px; font-weight:600}
+[data-testid="InputInstructions"] {display:none}
 ::selection {background:#FFE29A; color:#0A1230}
 input, textarea {caret-color:#0057DB}
 :focus-visible {outline:2px solid #0057DB; outline-offset:2px}
