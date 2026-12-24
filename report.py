@@ -16,7 +16,7 @@ def rp(n):
 def use_cases(n_missing):
     """(judul, jam dihemat per bulan, biaya jalan per bulan, alasan)"""
     return [
-        ("Laporan training dan pengeluaran otomatis (sistem ini)", 12, 150_000,
+        ("Laporan training dan pengeluaran otomatis (sistem ini)", 12, 80_000,
          "Laporan tidak dibuat ulang dari nol."),
         ("Pengecekan receipt saat diunggah", 6, 150_000,
          f"{n_missing} transaksi receipt-nya hilang atau blur."),

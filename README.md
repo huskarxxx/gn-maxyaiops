@@ -83,6 +83,7 @@ Asumsi 500 pertanyaan, sekitar 5.000 token masuk dan 600 token keluar per pertan
 | Komponen | Perkiraan |
 |---|---|
 | AI | sekitar USD 1,04 (Rp17.000) |
-| VPS kecil (2 vCPU, 2 GB), asumsi | Rp100.000 - 150.000 |
+| VPS kecil (2 vCPU, 2 GB), harga langganan saya (Sumopod) | Rp60.000 |
+| Total | sekitar Rp77.000 |
 
 Paket gratis punya batas pemakaian; cek di dashboard penyedia sebelum demo.
