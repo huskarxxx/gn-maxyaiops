@@ -1,0 +1,43 @@
+expense_id,date,project,category,amount_idr,paid_by,receipt,note
+E001,2026-12-26,AI Training A,printing,1250000,Gilang,ada,sesuai budget
+E002,2026-12-21,AI Training B,printing,1250000,Citra,blur,lebih mahal dari rencana
+E003,2026-12-16,Workshop C,printing,3000000,Zahra,ada,duplikat?
+E004,2026-12-18,AI Training B,trainer,150000,Hana,ada,perlu approval
+E005,2026-12-13,AI Training A,printing,1250000,Umi,blur,lebih mahal dari rencana
+E006,2026-12-22,AI Training B,transport,500000,Intan,hilang,lebih mahal dari rencana
+E007,2026-12-11,AI Training A,transport,150000,Nanda,blur,duplikat?
+E008,2026-12-09,Workshop C,trainer,7500000,Citra,blur,sesuai budget
+E009,2026-12-09,AI Training A,tools,500000,Dewi,blur,
+E010,2026-12-09,Workshop C,transport,150000,Sinta,ada,lebih mahal dari rencana
+E011,2026-12-26,AI Training A,catering,3000000,Vina,blur,
+E012,2026-12-14,AI Training A,trainer,275000,Lukman,ada,duplikat?
+E013,2026-12-27,AI Training A,catering,7500000,Rian,blur,duplikat?
+E014,2026-12-22,AI Training B,trainer,150000,Umi,ada,
+E015,2026-12-04,Workshop C,catering,150000,Eko,ada,lebih mahal dari rencana
+E016,2026-12-16,Workshop C,trainer,3000000,Intan,ada,
+E017,2026-12-20,Workshop C,venue,500000,Andi,ada,lebih mahal dari rencana
+E018,2026-12-03,AI Training A,catering,275000,Nanda,hilang,duplikat?
+E019,2026-12-08,Workshop C,tools,1250000,Wahyu,hilang,duplikat?
+E020,2026-12-21,AI Training A,printing,3000000,Nisa,hilang,perlu approval
+E021,2026-12-22,Workshop C,catering,500000,Maya,hilang,
+E022,2026-12-16,AI Training B,trainer,7500000,Gilang,ada,sesuai budget
+E023,2026-12-11,AI Training B,transport,150000,Budi,hilang,perlu approval
+E024,2026-12-16,AI Training A,tools,1250000,Lukman,ada,lebih mahal dari rencana
+E025,2026-12-02,Workshop C,trainer,1250000,Raka,ada,perlu approval
+E026,2026-12-27,AI Training B,tools,1250000,Andi,blur,duplikat?
+E027,2026-12-06,AI Training B,catering,7500000,Bagas,blur,
+E028,2026-12-15,AI Training A,transport,7500000,Maya,hilang,
+E029,2026-12-24,AI Training A,transport,1250000,Lukman,hilang,sesuai budget
+E030,2026-12-05,Workshop C,venue,3000000,Intan,blur,duplikat?
+E031,2026-12-25,AI Training A,venue,1250000,Putri,ada,lebih mahal dari rencana
+E032,2026-12-04,Workshop C,venue,3000000,Umi,ada,duplikat?
+E033,2026-12-21,AI Training A,trainer,500000,Ivan,hilang,perlu approval
+E034,2026-12-16,Workshop C,tools,500000,Kirana,ada,sesuai budget
+E035,2026-12-26,Workshop C,tools,3000000,Eko,ada,sesuai budget
+E036,2026-12-22,AI Training A,printing,500000,Ivan,ada,duplikat?
+E037,2026-12-03,AI Training A,venue,7500000,Putri,ada,duplikat?
+E038,2026-12-09,AI Training B,tools,3000000,Nanda,ada,sesuai budget
+E039,2026-12-24,Workshop C,printing,7500000,Citra,ada,sesuai budget
+E040,2026-12-27,AI Training A,transport,150000,Zahra,ada,lebih mahal dari rencana
+E004,2026-12-18,AI Training B,trainer,150000,Hana,ada,perlu approval
+E999,2026-12-26,AI Training A,catering,Rp 1.500.000,Vina,blur,

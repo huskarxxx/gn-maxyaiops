@@ -1,0 +1,18 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0057DB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F4F8"
+textColor = "#141A33"
+linkColor = "#0057DB"
+borderColor = "#E3E8F0"
+baseRadius = "0.6rem"
+buttonRadius = "0.6rem"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+chartCategoricalColors = ["#0057DB", "#B87D00", "#141A33", "#4D94FF"]
+
+[theme.sidebar]
+backgroundColor = "#F6F8FC"

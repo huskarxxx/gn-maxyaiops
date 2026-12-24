@@ -1,0 +1,68 @@
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import analyze
+import ask
+from clean import load_all, parse_amount
+from mask import has_pii
+from report import build_pdf
+
+DATA = Path(__file__).parent.parent / "data"
+P, E, I = load_all(DATA / "participants_feedback.csv", DATA / "expenses.csv", today=date(2026, 12, 24))
+FACTS = ask.build_facts(P, E, I)
+
+
+def test_jumlah_baris():
+    assert len(P) == 30 and len(E) == 41
+
+
+def test_total_sama_dengan_hitungan_manual():
+    assert analyze.expenses(E)["total"] == int(E["amount_idr"].sum()) == 94_350_000
+
+
+def test_format_rupiah():
+    assert parse_amount("Rp 1.500.000") == 1_500_000
+    assert parse_amount("satu juta") is None
+
+
+def test_skor_tidak_ditebak():
+    assert set(P["participant_id"]).isdisjoint({"P998", "P999"})
+
+
+def test_tidak_ada_data_pribadi_yang_keluar():
+    sent = json.dumps(ask.payload("hubungi andi1@example.com / 0812-2121-3982", [], FACTS))
+    assert not has_pii(sent)
+    for name in P["name"]:
+        assert not re.search(rf"\b{name}\b", sent), name
+    assert not has_pii(P.to_csv() + E.to_csv() + I.to_csv())
+
+
+def test_jawaban_bocor_diblokir():
+    text, _ = ask.guard("emailnya andi1@example.com", FACTS)
+    assert "diblokir" in text
+
+
+def test_jawaban_ngarang_diberi_peringatan():
+    _, warnings = ask.guard("E777 menghabiskan Rp123.456.789", FACTS)
+    assert len(warnings) == 2
+
+
+def test_tanpa_ai_berani_bilang_tidak_tahu():
+    assert "tidak tahu" in ask.offline_answer("Siapa presiden?", FACTS)
+
+
+def test_laporan_satu_halaman():
+    assert len(re.findall(rb"/Type /Page\b", build_pdf(P, E, I))) == 1
+
+
+def test_key_dari_dashboard(tmp_path, monkeypatch):
+    monkeypatch.setenv("STATE_DIR", str(tmp_path))
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    ask.save_key("GROQ_API_KEY", " contoh-key-1234 ")
+    assert ask.get_key("GROQ_API_KEY") == "contoh-key-1234"
+    assert "contoh" not in ask.hint("GROQ_API_KEY")
+    assert (tmp_path / "keys.json").stat().st_mode & 0o077 == 0
+    ask.save_key("GROQ_API_KEY", "")
+    assert ask.get_key("GROQ_API_KEY") is None
