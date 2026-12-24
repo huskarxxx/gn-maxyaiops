@@ -1,5 +1,4 @@
 """Tampilan. Jalankan: streamlit run app.py"""
-import hmac
 import io
 import os
 from pathlib import Path
@@ -9,6 +8,9 @@ import streamlit as st
 
 import analyze
 import ask
+import auth
+import flow
+import settings
 import style
 from clean import load_all
 from report import build_pdf, rp
@@ -45,23 +47,32 @@ load_env()
 st.set_page_config(page_title="AI Ops Assistant", page_icon=str(style.MARK), layout="wide")
 style.apply()
 
-password = os.getenv("APP_PASSWORD")
-if password and not st.session_state.get("ok"):
+user_password, admin_password = os.getenv("APP_PASSWORD"), os.getenv("ADMIN_PASSWORD")
+protected = bool(user_password or admin_password)
+if protected and not st.session_state.get("role"):
     typed = st.text_input("Password", type="password")
-    if not hmac.compare_digest(typed.encode(), password.encode()):
+    role = auth.role_for(typed, user_password, admin_password)
+    if not role:
+        if typed:
+            st.error("Password salah.")
         st.stop()
-    st.session_state.ok = True
+    st.session_state.role = role
     st.rerun()
+role = st.session_state.get("role", "user")
+settings.apply()
 
 with st.sidebar:
+    if protected:
+        st.caption(f"Masuk sebagai **{role}**")
+        if st.button("Keluar"):
+            st.session_state.clear()
+            st.rerun()
     st.header("Data")
     up_p = st.file_uploader("participants_feedback.csv", type="csv")
     up_e = st.file_uploader("expenses.csv", type="csv")
     st.caption("Kosong = memakai data contoh (dummy).")
-    st.header("API key")
-    if not password:
-        st.caption("Pasang APP_PASSWORD dulu untuk mengisi key dari sini.")
-    else:
+    if role == "admin":
+        st.header("API key")
         with st.form("keys", clear_on_submit=True):
             values = {name: st.text_input(f"{label}: {ask.hint(name)}", type="password")
                       for name, label in zip(ask.KEY_NAMES, ("Groq", "Gemini"))}
@@ -74,6 +85,15 @@ with st.sidebar:
             for name in ask.KEY_NAMES:
                 ask.save_key(name, "")
             st.rerun()
+
+        st.header("Pengaturan")
+        current = settings.load()
+        with st.form("settings"):
+            chosen = {name: st.number_input(label, low, high, current[name])
+                      for name, (label, _, low, high) in settings.FIELDS.items()}
+            if st.form_submit_button("Simpan pengaturan"):
+                settings.save(chosen)
+                st.rerun()
 
 try:
     p_src = io.BytesIO(up_p.getvalue()) if up_p else ROOT / "data" / "participants_feedback.csv"
@@ -107,8 +127,8 @@ def ai_explain(section, label):
             st.json(result["sent"], expanded=False)
 
 
-tab_data, tab_train, tab_spend, tab_chat, tab_report = st.tabs(
-    ["1. Data", "2. Training", "3. Pengeluaran", "4. Tanya", "5. Laporan"])
+tab_data, tab_train, tab_spend, tab_chat, tab_report, tab_flow = st.tabs(
+    ["1. Data", "2. Training", "3. Pengeluaran", "4. Tanya", "5. Laporan", "6. Alur & aturan"])
 
 with tab_data:
     a, b, c = st.columns(3)
@@ -201,3 +221,6 @@ with tab_report:
                        type="primary")
     st.caption("PDF berisi angka dan teks tetap dari kode. Draf AI di bawah hanya tampil di layar.")
     ai_explain("laporan", "Buat draf ringkasan dengan AI")
+
+with tab_flow:
+    flow.show()

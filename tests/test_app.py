@@ -5,6 +5,8 @@ from pathlib import Path
 
 import analyze
 import ask
+import auth
+import settings
 from clean import load_all, parse_amount
 from mask import has_pii
 from report import build_pdf
@@ -91,3 +93,14 @@ def test_section_explanations_send_no_pii_and_fall_back(monkeypatch):
 
 def test_rupiah_in_answer_is_not_flagged():
     assert ask.guard("Total Rp94.350.000 (IDR 7.500.000)", {"a": 94350000, "b": 7500000})[1] == []
+
+
+def test_roles_and_admin_settings(tmp_path, monkeypatch):
+    assert auth.role_for("a", "u", "a") == "admin"
+    assert auth.role_for("u", "u", "a") == "user"
+    assert auth.role_for("u", "u", None) == "admin"
+    assert auth.role_for("x", "u", "a") is None and auth.role_for("", None, None) is None
+    monkeypatch.setenv("STATE_DIR", str(tmp_path))
+    assert settings.load() == {"ANOMALY_FACTOR": 2, "DUPLICATE_DAYS": 7}
+    settings.save({"ANOMALY_FACTOR": 99, "DUPLICATE_DAYS": 3})
+    assert settings.load() == {"ANOMALY_FACTOR": 10, "DUPLICATE_DAYS": 3}

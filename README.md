@@ -16,7 +16,7 @@ streamlit run app.py
 
 Buka http://localhost:8501. Tanpa API key aplikasi tetap jalan; tanya-jawab hanya memakai aturan lokal yang terbatas.
 
-API key juga bisa diisi dari sidebar dashboard (hanya kalau `APP_PASSWORD` terpasang). Key disimpan di `state/keys.json` pada server, tidak ikut Git, dan yang tampil hanya 4 karakter terakhir.
+Ada dua peran: `APP_PASSWORD` (user: melihat data, bertanya, mengunduh laporan) dan `ADMIN_PASSWORD` (admin: ditambah mengisi API key dan mengubah ambang anomali serta duplikat). Kalau `ADMIN_PASSWORD` kosong, `APP_PASSWORD` berlaku sebagai admin. API key diisi admin dari sidebar. Key disimpan di `state/keys.json` pada server, tidak ikut Git, dan yang tampil hanya 4 karakter terakhir.
 
 Docker: `cp .env.example .env`, lalu `docker compose up -d --build`. Untuk dibuka dari internet, isi `APP_PASSWORD` dan jalankan `BIND=80 docker compose up -d --build` (tanpa HTTPS; pakai domain dan reverse proxy untuk HTTPS).
 
