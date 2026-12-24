@@ -16,7 +16,7 @@ def rp(n):
 def use_cases(n_missing):
     """(judul, jam dihemat per bulan, biaya jalan per bulan, alasan)"""
     return [
-        ("Laporan training dan pengeluaran otomatis (sistem ini)", 12, 80_000,
+        ("Laporan training dan pengeluaran otomatis (sistem ini)", 12, 60_000,
          "Laporan tidak dibuat ulang dari nol."),
         ("Pengecekan receipt saat diunggah", 6, 150_000,
          f"{n_missing} transaksi receipt-nya hilang atau blur."),
@@ -73,7 +73,8 @@ def build_pdf(p, e, issues):
         line(f"   {why} Dampak: hemat sekitar {hours} jam/bulan (nilai {rp(hours * RATE_PER_HOUR)}). "
              f"Biaya jalan: sekitar {rp(cost)}/bulan.")
     line(f"Asumsi: biaya staf {rp(RATE_PER_HOUR)}/jam; jam hemat dan biaya jalan adalah perkiraan awal, "
-         "belum diukur. Biaya pembuatan tidak dihitung.", 8, gap=4)
+         "belum diukur. Sistem ini memakai paket AI gratis (ada kuota); paket berbayar menambah sekitar Rp17.000/bulan. "
+         "Biaya pembuatan tidak dihitung.", 8, gap=4)
 
     head("Keputusan tetap di manusia")
     line("Sistem hanya menandai. Penghapusan data, penolakan klaim, dan penilaian peserta diputuskan orang.")

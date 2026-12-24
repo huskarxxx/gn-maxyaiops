@@ -80,10 +80,10 @@ flowchart TD
 
 Asumsi 500 pertanyaan, sekitar 5.000 token masuk dan 600 token keluar per pertanyaan, model `openai/gpt-oss-120b` (USD 0,33 / 0,71 per 1 juta token, dicek 24 Des 2026), kurs Rp16.500.
 
-| Komponen | Perkiraan |
-|---|---|
-| AI | sekitar USD 1,04 (Rp17.000) |
-| VPS kecil (2 vCPU, 2 GB), harga langganan saya (Sumopod) | Rp60.000 |
-| Total | sekitar Rp77.000 |
+| Komponen | Sekarang (Groq paket gratis) | Kalau naik ke paket berbayar |
+|---|---|---|
+| AI | Rp0, dibatasi kuota | sekitar USD 1,04 (Rp17.000) |
+| VPS kecil (2 vCPU, 2 GB), harga langganan saya (Sumopod) | Rp60.000 | Rp60.000 |
+| Total | Rp60.000 | sekitar Rp77.000 |
 
 Paket gratis Groq membatasi 8.000 token per menit (dicek 24 Des 2026), padahal satu pertanyaan memakai sekitar 5.000. Jadi praktis satu pertanyaan per menit: aplikasi menunggu lalu mencoba ulang sekali, dan kalau masih ditolak memakai cadangan Gemini atau aturan lokal.
