@@ -92,8 +92,14 @@ def section_facts(section, facts):
     ranked = sorted(t["per_divisi"], key=lambda d: d["kenaikan"])
     training = {"divisi_kenaikan_tertinggi": ranked[-1], "divisi_kenaikan_terendah": ranked[0], **t}
     h, b = x["receipt_hilang"], x["receipt_blur"]
-    spend = {"receipt_hilang_atau_blur": {"jumlah": h["jumlah"] + b["jumlah"],
-                                          "nominal": h["nominal"] + b["nominal"]}, **x}
+    # Kalimat jadi: AI pernah menulis jumlah gabungan (20) sebagai jumlah receipt hilang (9).
+    def rp(value):
+        return f"Rp{value:,}".replace(",", ".")
+
+    spend = {"ringkasan_receipt": f"Receipt hilang: {h['jumlah']} transaksi, {rp(h['nominal'])}. "
+                                  f"Receipt blur: {b['jumlah']} transaksi, {rp(b['nominal'])}. "
+                                  f"Total hilang dan blur: {h['jumlah'] + b['jumlah']} transaksi, "
+                                  f"{rp(h['nominal'] + b['nominal'])}.", **x}
     if section == "training":
         return training
     if section == "pengeluaran":

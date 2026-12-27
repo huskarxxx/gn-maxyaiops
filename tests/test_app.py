@@ -104,3 +104,11 @@ def test_roles_and_admin_settings(tmp_path, monkeypatch):
     assert settings.load() == {"ANOMALY_FACTOR": 2, "DUPLICATE_DAYS": 7}
     settings.save({"ANOMALY_FACTOR": 99, "DUPLICATE_DAYS": 3})
     assert settings.load() == {"ANOMALY_FACTOR": 10, "DUPLICATE_DAYS": 3}
+
+
+def test_receipt_summary_keeps_missing_and_blurry_apart():
+    root = Path(__file__).parent.parent / "data"
+    facts = ask.build_facts(*load_all(root / "participants_feedback.csv", root / "expenses.csv"))
+    text = ask.section_facts("pengeluaran", facts)["ringkasan_receipt"]
+    assert "Receipt hilang: 9 transaksi, Rp14.925.000" in text
+    assert "Receipt blur: 11 transaksi, Rp34.400.000" in text
