@@ -46,6 +46,18 @@ flowchart TD
 | `report.py` | PDF satu halaman |
 | `app.py` | Tampilan Streamlit |
 
+## Pembagian tugas: kode menghitung, AI menjelaskan
+
+| Pekerjaan | Dikerjakan oleh |
+|---|---|
+| Membersihkan data, menyensor email dan HP | Kode |
+| Rata-rata, kehadiran, total, anomali, dugaan duplikat | Kode |
+| Menjawab pertanyaan bebas, menjelaskan hasil, draf ringkasan | AI |
+| Memeriksa jawaban AI (data pribadi, ID, angka) | Kode |
+| Keputusan akhir | Manusia |
+
+Alasannya: AI bisa salah berhitung dan tetap terdengar yakin, sedangkan hitungan kode selalu sama dan bisa ditelusuri ke barisnya. Tanpa AI, tabel, grafik, dan laporan PDF tetap jalan.
+
 ## Keputusan data
 
 - Baris dobel persis dibuang satu.
@@ -74,6 +86,7 @@ flowchart TD
 - Aturan 2x median menandai banyak transaksi (14 dari 41), jadi perlu dipilah manusia.
 - Sampel per divisi kecil (2 sampai 9 orang).
 - Data ini tidak menunjukkan sebab-akibat.
+- Setelah file diunggah prosesnya otomatis, tetapi mengunggah file dan mengirim laporan masih manual. Rencana lanjutannya jadwal mingguan (cron atau n8n) dengan persetujuan manusia sebelum laporan dikirim.
 - Keputusan akhir (klaim, penghapusan data, penilaian orang) tetap di manusia.
 
 ## Perkiraan biaya per bulan
